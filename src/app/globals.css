@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ecfdf3;
+  --background: #ffffff;
   --foreground: #022c22;
 }
 
@@ -13,7 +13,7 @@
 }
 
 body {
-  background: radial-gradient(circle at top left, #bbf7d0 0, #ecfdf3 40%, #ecfdf3 100%);
+  background: var(--background);
   color: var(--foreground);
 }
 
