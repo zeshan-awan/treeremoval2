@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SectionTitle } from "../../components/shared/SectionTitle";
 import { CTASection } from "../../components/shared/CTASection";
 
@@ -10,22 +11,22 @@ export const metadata: Metadata = {
 
 const items = [
   {
-    label: "Hazardous oak removal near home",
+    label: "Hazardous-oak-removal-near-home",
   },
   {
-    label: "Pine removal with stump grinding",
+    label: "Pine-removal-with-stump-grinding",
   },
   {
-    label: "Backyard cleanup and trimming",
+    label: "Backyard-cleanup-and-trimming",
   },
   {
-    label: "Storm-damaged tree removal",
+    label: "Storm-damaged-tree-removal",
   },
   {
-    label: "Lot clearing for new build",
+    label: "Lot-clearing-for-new-build",
   },
   {
-    label: "Shrub and hedge makeover",
+    label: "Shrub-and-hedge-makeover",
   },
 ];
 
@@ -35,7 +36,7 @@ export default function GalleryPage() {
       <SectionTitle
         eyebrow="Gallery"
         title="Before and after tree service projects in the High Point area."
-        subtitle="These placeholders represent the type of work we complete for homeowners across High Point, Greensboro, Jamestown, Archdale, and Thomasville. Replace them with your own project photos over time."
+        subtitle="Real examples of hazardous tree removals, stump grinding, backyard cleanups, storm damage work, land clearing, and shrub makeovers completed for homeowners across High Point, Greensboro, Jamestown, Archdale, and Thomasville."
       />
 
       <section className="grid gap-6 md:grid-cols-3">
@@ -45,15 +46,31 @@ export default function GalleryPage() {
             className="rounded-2xl bg-white p-3 shadow-md shadow-emerald-100 ring-1 ring-emerald-100"
           >
             <div className="grid grid-cols-2 gap-2 text-xs text-emerald-900/80">
-              <div className="flex h-24 items-center justify-center rounded-xl bg-emerald-50">
-                Before
-              </div>
-              <div className="flex h-24 items-center justify-center rounded-xl bg-emerald-100">
-                After
-              </div>
+              <figure className="relative h-32 w-full overflow-hidden rounded-xl sm:h-36">
+                <Image
+                  src={`/Before-${item.label}.webp`}
+                  alt={`Before ${item.label.replace(/-/g, " ")}`}
+                  fill
+                  className="object-cover"
+                />
+                <figcaption className="absolute left-2 top-2 rounded-full bg-emerald-950/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-50">
+                  Before
+                </figcaption>
+              </figure>
+              <figure className="relative h-32 w-full overflow-hidden rounded-xl sm:h-36">
+                <Image
+                  src={`/After-${item.label}.webp`}
+                  alt={`After ${item.label.replace(/-/g, " ")}`}
+                  fill
+                  className="object-cover"
+                />
+                <figcaption className="absolute left-2 top-2 rounded-full bg-emerald-950/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-50">
+                  After
+                </figcaption>
+              </figure>
             </div>
             <p className="mt-3 text-sm font-semibold text-emerald-950">
-              {item.label}
+              {item.label.replace(/-/g, " ")}
             </p>
             <p className="mt-1 text-xs text-emerald-800">
               High Point Tree Pros · High Point, NC
